@@ -1,4 +1,4 @@
-package br.com.demarco.rest;
+package br.com.demarco.infra.rest.controller;
 
 import io.quarkus.test.junit.QuarkusTest;
 import org.junit.jupiter.api.Test;
