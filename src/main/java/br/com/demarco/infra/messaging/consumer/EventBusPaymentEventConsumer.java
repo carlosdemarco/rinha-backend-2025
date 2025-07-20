@@ -1,5 +1,7 @@
 package br.com.demarco.infra.messaging.consumer;
 
+import br.com.demarco.core.application.ProcessingPaymentUseCase;
+import br.com.demarco.core.domain.Payment;
 import br.com.demarco.infra.messaging.events.PaymentEvent;
 import br.com.demarco.infra.messaging.EventBusAddresses;
 import io.quarkus.runtime.StartupEvent;
@@ -18,6 +20,9 @@ public class EventBusPaymentEventConsumer {
     @Inject
     EventBus eventBus;
 
+    @Inject
+    ProcessingPaymentUseCase processingPaymentUseCase;
+
     void onStart(@Observes StartupEvent ev) {
         LOG.info("Registering payment event consumer");
         eventBus.consumer(EventBusAddresses.PAYMENT_PROCESSING, message -> {
@@ -27,18 +32,17 @@ public class EventBusPaymentEventConsumer {
             LOG.info("Processing payment asynchronously with correlationId: " + event.getCorrelationId() +
                     " and amount: " + event.getAmount());
 
-            // Here you would implement the actual payment processing logic
-            // For example:
-            // 1. Connect to a payment gateway
-            // 2. Record the transaction in a database
-            // 3. Send notifications
-
-            // Simulate processing time
             try {
-                Thread.sleep(1000);
-                LOG.info("Payment processed successfully: " + event.getCorrelationId());
-            } catch (InterruptedException e) {
-                LOG.error("Payment processing interrupted", e);
+                Payment payment = new Payment(event.getCorrelationId(), event.getAmount());
+                boolean result = processingPaymentUseCase.execute(payment);
+
+                if (result) {
+                    LOG.info("Payment processed successfully: " + event.getCorrelationId());
+                } else {
+                    LOG.warn("Payment processing failed: " + event.getCorrelationId());
+                }
+            } catch (Exception e) {
+                LOG.error("Payment processing error", e);
             }
         });
     }

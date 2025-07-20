@@ -21,8 +21,8 @@ public class EventBusPaymentEventProducer implements PaymentEventProducer {
     public void sendPaymentForProcessing(Payment payment) {
         PaymentEvent event = PaymentEvent.fromPayment(payment, "PROCESSING");
         JsonObject jsonEvent = JsonObject.mapFrom(event);
-        
+
         LOG.info("Sending payment to event bus with correlationId: " + payment.getCorrelationId());
-        eventBus.publish(EventBusAddresses.PAYMENT_PROCESSING, jsonEvent);
+        eventBus.request(EventBusAddresses.PAYMENT_PROCESSING, jsonEvent);
     }
 }

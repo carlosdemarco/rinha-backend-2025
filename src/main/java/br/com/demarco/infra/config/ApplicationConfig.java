@@ -1,5 +1,6 @@
 package br.com.demarco.infra.config;
 
+import br.com.demarco.core.application.ProcessingPaymentUseCase;
 import br.com.demarco.core.application.SendPaymentForProcessingUseCase;
 import br.com.demarco.core.gateway.PaymentEventProducer;
 import jakarta.enterprise.context.ApplicationScoped;
@@ -16,5 +17,11 @@ public class ApplicationConfig {
     @ApplicationScoped
     public SendPaymentForProcessingUseCase paymentService() {
         return new SendPaymentForProcessingUseCase(paymentEventProducer);
+    }
+
+    @Produces
+    @ApplicationScoped
+    public ProcessingPaymentUseCase processingPaymentUseCase() {
+        return new ProcessingPaymentUseCase();
     }
 }
