@@ -1,6 +1,6 @@
 package br.com.demarco.infra.rest.controller;
 
-import br.com.demarco.core.application.PaymentService;
+import br.com.demarco.core.application.SendPaymentForProcessingUseCase;
 import br.com.demarco.core.domain.Payment;
 import br.com.demarco.infra.rest.mapper.PaymentMapper;
 import br.com.demarco.infra.rest.request.PaymentRequest;
@@ -19,7 +19,7 @@ public class PaymentResource {
     private static final Logger LOG = Logger.getLogger(PaymentResource.class);
 
     @Inject
-    PaymentService paymentService;
+    SendPaymentForProcessingUseCase sendPaymentForProcessingUseCase;
 
     @POST
     @Consumes(MediaType.APPLICATION_JSON)
@@ -28,7 +28,7 @@ public class PaymentResource {
                 " and amount: " + paymentRequest.getAmount());
 
         Payment payment = PaymentMapper.toDomain(paymentRequest);
-        boolean success = paymentService.processPayment(payment);
+        boolean success = sendPaymentForProcessingUseCase.execute(payment);
 
         if (success) {
             return Response.ok().build();
