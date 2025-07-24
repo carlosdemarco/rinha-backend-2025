@@ -3,6 +3,7 @@ package br.com.demarco.infra.config;
 import br.com.demarco.core.application.ProcessingPaymentUseCase;
 import br.com.demarco.core.application.SendPaymentForProcessingUseCase;
 import br.com.demarco.core.gateway.PaymentEventProducer;
+import br.com.demarco.core.gateway.PaymentProcessor;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.enterprise.inject.Produces;
 import jakarta.inject.Inject;
@@ -12,6 +13,8 @@ public class ApplicationConfig {
 
     @Inject
     PaymentEventProducer paymentEventProducer;
+    @Inject
+    PaymentProcessor paymentProcessor;
 
     @Produces
     @ApplicationScoped
@@ -22,6 +25,6 @@ public class ApplicationConfig {
     @Produces
     @ApplicationScoped
     public ProcessingPaymentUseCase processingPaymentUseCase() {
-        return new ProcessingPaymentUseCase();
+        return new ProcessingPaymentUseCase(paymentProcessor);
     }
 }
