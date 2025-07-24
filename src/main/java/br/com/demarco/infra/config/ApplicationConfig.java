@@ -8,6 +8,8 @@ import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.enterprise.inject.Produces;
 import jakarta.inject.Inject;
 
+import java.net.http.HttpClient;
+
 @ApplicationScoped
 public class ApplicationConfig {
 
@@ -26,5 +28,11 @@ public class ApplicationConfig {
     @ApplicationScoped
     public ProcessingPaymentUseCase processingPaymentUseCase() {
         return new ProcessingPaymentUseCase(paymentProcessor);
+    }
+
+    @Produces
+    @ApplicationScoped
+    public HttpClient getHttpClient() {
+        return HttpClient.newBuilder().version(HttpClient.Version.HTTP_2).build();
     }
 }

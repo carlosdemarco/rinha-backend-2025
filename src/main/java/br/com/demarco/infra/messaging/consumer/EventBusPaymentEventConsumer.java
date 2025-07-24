@@ -20,7 +20,8 @@ import java.util.concurrent.Executors;
 public class EventBusPaymentEventConsumer {
 
     private static final Logger LOG = Logger.getLogger(EventBusPaymentEventConsumer.class);
-    private final Executor executor = Executors.newFixedThreadPool(10);
+
+    private static final Executor executor = Executors.newFixedThreadPool(10);
 
     @Inject
     EventBus eventBus;
@@ -34,8 +35,7 @@ public class EventBusPaymentEventConsumer {
             JsonObject jsonObject = (JsonObject) message.body();
             PaymentEvent event = jsonObject.mapTo(PaymentEvent.class);
 
-            LOG.info("Received payment event with correlationId: " + event.getCorrelationId() +
-                    " and amount: " + event.getAmount());
+            LOG.info("Received payment event with correlationId: " + event.getCorrelationId() + " and amount: " + event.getAmount());
 
             Payment payment = new Payment(event.getCorrelationId(), event.getAmount());
             CompletableFuture.supplyAsync(() -> {

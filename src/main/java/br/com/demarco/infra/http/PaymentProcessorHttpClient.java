@@ -20,7 +20,6 @@ import java.util.Map;
 public class PaymentProcessorHttpClient {
 
     private static final Logger LOG = Logger.getLogger(PaymentProcessorHttpClient.class);
-    private static final ObjectMapper OBJECT_MAPPER = new ObjectMapper();
 
     @Inject
     @ConfigProperty(name = "payment.processor.default.url")
@@ -30,12 +29,11 @@ public class PaymentProcessorHttpClient {
     @ConfigProperty(name = "payment.processor.fallback.url")
     String paymentProcessorFallbackUrl;
 
-    private final HttpClient httpClient;
+    @Inject
+    HttpClient httpClient;
 
-    public PaymentProcessorHttpClient() {
-        this.httpClient = HttpClient.newBuilder()
-                .build();
-    }
+    @Inject
+    ObjectMapper objectMapper;
 
     public boolean processPayment(Payment payment, boolean fallback) {
         LOG.info("Sending payment to external processor: " + payment.getCorrelationId());
@@ -43,11 +41,12 @@ public class PaymentProcessorHttpClient {
         try {
             String urlBase = fallback ? paymentProcessorFallbackUrl : paymentProcessorDefaultUrl;
 
-            Map<String, Object> payload = new HashMap<>();
-            payload.put("correlationId", payment.getCorrelationId().toString());
-            payload.put("amount", payment.getAmount());
-            payload.put("requestedAt", payment.getRequestedAt().atOffset(ZoneOffset.UTC).format(DateTimeFormatter.ISO_OFFSET_DATE_TIME));
-            String jsonPayload = OBJECT_MAPPER.writeValueAsString(payload);
+            Map<String, Object> payload = new HashMap<>(Map.of(
+                    "correlationId", payment.getCorrelationId().toString(),
+                    "amount", payment.getAmount(),
+                    "requestedAt", payment.getRequestedAt().atOffset(ZoneOffset.UTC).format(DateTimeFormatter.ISO_OFFSET_DATE_TIME)
+            ));
+            String jsonPayload = objectMapper.writeValueAsString(payload);
 
             var request = HttpRequest.newBuilder()
                     .uri(URI.create(urlBase + "/payments"))
