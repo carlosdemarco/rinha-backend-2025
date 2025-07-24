@@ -1,0 +1,58 @@
+@host = localhost
+@port = 8001
+@guid = 123e4567-e89b-12d3-a456-426614174099
+@token_default = 123
+@token = 1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef
+
+### create a new payment
+POST http://{{host}}:{{port}}/payments
+Content-Type: application/json
+
+{
+    "correlationId": "{{guid}}",
+    "amount": 19.90,
+    "requestedAt": "2025-07-24T16:45:35.660791763Z"
+}
+
+### get summary of a specific payment
+GET http://{{host}}:{{port}}/payments/{{guid}}
+
+### get service health
+GET http://{{host}}:{{port}}/payments/service-health
+
+### ADMIN OPERATIONS
+
+### set token for admin operations
+PUT http://{{host}}:{{port}}/admin/configurations/token
+Content-Type: application/json
+X-Rinha-Token: {{token_default}}
+
+{
+  "token" : "{{token}}"
+}
+
+### get summary of payments within a specific time range
+GET http://{{host}}:{{port}}/admin/payments-summary?from=2025-07-01T00:00:00.000Z&to=2025-07-31T23:59:59.999Z
+X-Rinha-Token: {{token}}
+
+### set delay for processing payments
+PUT http://{{host}}:{{port}}/admin/configurations/delay
+Content-Type: application/json
+X-Rinha-Token: {{token}}
+
+{
+    "delay" : 235
+}
+
+### set failure mode for processing payments
+PUT http://{{host}}:{{port}}/admin/configurations/failure
+Content-Type: application/json
+X-Rinha-Token: {{token}}
+
+{
+  "failure" : true
+}
+
+### set purge mode for payments
+POST http://{{host}}:{{port}}/admin/purge-payments
+X-Rinha-Token: {{token}}

@@ -12,10 +12,16 @@ import jakarta.enterprise.event.Observes;
 import jakarta.inject.Inject;
 import org.jboss.logging.Logger;
 
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.Executor;
+import java.util.concurrent.Executors;
+
 @ApplicationScoped
 public class EventBusPaymentEventConsumer {
 
     private static final Logger LOG = Logger.getLogger(EventBusPaymentEventConsumer.class);
+
+    private static final Executor executor = Executors.newFixedThreadPool(10);
 
     @Inject
     EventBus eventBus;
@@ -29,21 +35,18 @@ public class EventBusPaymentEventConsumer {
             JsonObject jsonObject = (JsonObject) message.body();
             PaymentEvent event = jsonObject.mapTo(PaymentEvent.class);
 
-            LOG.info("Processing payment asynchronously with correlationId: " + event.getCorrelationId() +
-                    " and amount: " + event.getAmount());
+            LOG.info("Received payment event with correlationId: " + event.getCorrelationId() + " and amount: " + event.getAmount());
 
-            try {
-                Payment payment = new Payment(event.getCorrelationId(), event.getAmount());
-                boolean result = processingPaymentUseCase.execute(payment);
-
-                if (result) {
-                    LOG.info("Payment processed successfully: " + event.getCorrelationId());
+            Payment payment = new Payment(event.getCorrelationId(), event.getAmount());
+            CompletableFuture.supplyAsync(() -> {
+                return processingPaymentUseCase.execute(payment);
+            }, executor).whenComplete((result, error) -> {
+                if (error != null) {
+                    LOG.error("Error processing payment: " + payment.getCorrelationId(), error);
                 } else {
-                    LOG.warn("Payment processing failed: " + event.getCorrelationId());
+                    LOG.info("Payment processing completed with result: " + result + " for correlationId: " + payment.getCorrelationId());
                 }
-            } catch (Exception e) {
-                LOG.error("Payment processing error", e);
-            }
+            });
         });
     }
 }
