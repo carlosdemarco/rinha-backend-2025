@@ -3,6 +3,8 @@ package br.com.demarco.infra.rest.mapper;
 import br.com.demarco.core.domain.Payment;
 import br.com.demarco.infra.rest.request.PaymentRequest;
 
+import java.time.Instant;
+
 public class PaymentMapper {
 
     public static Payment toDomain(PaymentRequest request) {
@@ -12,7 +14,8 @@ public class PaymentMapper {
 
         return new Payment(
                 request.getCorrelationId(),
-                request.getAmount()
+                request.getAmount(),
+                Instant.now()
         );
     }
 

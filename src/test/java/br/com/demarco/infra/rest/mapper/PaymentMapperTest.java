@@ -5,6 +5,7 @@ import br.com.demarco.infra.rest.request.PaymentRequest;
 import org.junit.jupiter.api.Test;
 
 import java.math.BigDecimal;
+import java.time.Instant;
 import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -45,7 +46,7 @@ public class PaymentMapperTest {
         UUID correlationId = UUID.randomUUID();
         BigDecimal amount = new BigDecimal("19.90");
         
-        Payment payment = new Payment(correlationId, amount);
+        Payment payment = new Payment(correlationId, amount, Instant.now());
         
         // Act
         PaymentRequest request = PaymentMapper.toRequest(payment);

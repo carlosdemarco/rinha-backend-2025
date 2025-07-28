@@ -10,10 +10,10 @@ public class Payment {
     private BigDecimal amount;
     private Instant requestedAt;
 
-    public Payment(UUID correlationId, BigDecimal amount) {
+    public Payment(UUID correlationId, BigDecimal amount, Instant requestedAt) {
         this.correlationId = correlationId;
         this.amount = amount;
-        this.requestedAt = Instant.now();
+        this.requestedAt = requestedAt != null ? requestedAt : Instant.now();
         validate();
     }
 
@@ -43,11 +43,4 @@ public class Payment {
         return requestedAt;
     }
 
-    public void setCorrelationId(UUID correlationId) {
-        this.correlationId = correlationId;
-    }
-
-    public void setAmount(BigDecimal amount) {
-        this.amount = amount;
-    }
 }
