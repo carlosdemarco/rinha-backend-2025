@@ -1,8 +1,8 @@
 package br.com.demarco.infra.persistence.repository;
 
 import br.com.demarco.core.domain.Payment;
+import br.com.demarco.core.domain.PaymentSummary;
 import br.com.demarco.core.gateway.PaymentRepository;
-import br.com.demarco.infra.http.PaymentProcessorHttpClient;
 import br.com.demarco.infra.persistence.entity.PaymentEntity;
 import br.com.demarco.infra.persistence.mapper.PaymentPersistenceMapper;
 import jakarta.enterprise.context.ApplicationScoped;
@@ -10,6 +10,8 @@ import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
 import org.jboss.logging.Logger;
 
+import java.math.BigDecimal;
+import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -55,5 +57,15 @@ public class PaymentRepositoryImpl implements PaymentRepository {
                 .stream()
                 .map(PaymentPersistenceMapper::toDomain)
                 .collect(Collectors.toList());
+    }
+
+    @Override
+    public PaymentSummary getPaymentsSummary(Optional<Instant> from, Optional<Instant> to) {
+        LOG.info("Getting payments summary with date range from: " + from.orElse(null) + " to: " + to.orElse(null));
+        
+        Long totalRequests = repository.countPaymentsByDateRange(from, to);
+        BigDecimal totalAmount = repository.sumAmountsByDateRange(from, to);
+        
+        return new PaymentSummary(totalRequests.intValue(), totalAmount);
     }
 }
