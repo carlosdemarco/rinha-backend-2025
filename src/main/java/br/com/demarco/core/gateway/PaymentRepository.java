@@ -2,6 +2,7 @@ package br.com.demarco.core.gateway;
 
 import br.com.demarco.core.domain.Payment;
 import br.com.demarco.core.domain.PaymentSummary;
+import br.com.demarco.core.domain.enumeration.GatewayTypeEnum;
 
 import java.time.Instant;
 import java.util.List;
@@ -16,5 +17,5 @@ public interface PaymentRepository {
     
     List<Payment> findAll();
     
-    PaymentSummary getPaymentsSummary(Optional<Instant> from, Optional<Instant> to);
+    PaymentSummary getPaymentsSummary(Optional<Instant> from, Optional<Instant> to, GatewayTypeEnum gatewayType);
 }

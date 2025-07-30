@@ -2,6 +2,7 @@ package br.com.demarco.infra.persistence.repository;
 
 import br.com.demarco.core.domain.Payment;
 import br.com.demarco.core.domain.PaymentSummary;
+import br.com.demarco.core.domain.enumeration.GatewayTypeEnum;
 import br.com.demarco.core.gateway.PaymentRepository;
 import br.com.demarco.infra.persistence.entity.PaymentEntity;
 import br.com.demarco.infra.persistence.mapper.PaymentPersistenceMapper;
@@ -61,11 +62,12 @@ public class PaymentRepositoryImpl implements PaymentRepository {
     }
 
     @Override
-    public PaymentSummary getPaymentsSummary(Optional<Instant> from, Optional<Instant> to) {
-        LOG.info("Getting payments summary with date range from: " + from.orElse(null) + " to: " + to.orElse(null));
+    public PaymentSummary getPaymentsSummary(Optional<Instant> from, Optional<Instant> to, GatewayTypeEnum gatewayType) {
+        LOG.info("Getting payments summary with date range from: " + from.orElse(null) + 
+                " to: " + to.orElse(null) + " for gateway type: " + gatewayType);
 
-        Long totalRequests = repository.countPaymentsByDateRange(from, to);
-        BigDecimal totalAmount = repository.sumAmountsByDateRange(from, to);
+        Long totalRequests = repository.countPaymentsByDateRange(from, to, gatewayType);
+        BigDecimal totalAmount = repository.sumAmountsByDateRange(from, to, gatewayType);
 
         return new PaymentSummary(totalRequests.intValue(), totalAmount);
     }

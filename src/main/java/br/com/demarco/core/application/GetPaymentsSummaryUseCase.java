@@ -1,6 +1,7 @@
 package br.com.demarco.core.application;
 
 import br.com.demarco.core.domain.PaymentSummary;
+import br.com.demarco.core.domain.enumeration.GatewayTypeEnum;
 import br.com.demarco.core.gateway.PaymentRepository;
 import org.jboss.logging.Logger;
 
@@ -21,8 +22,8 @@ public class GetPaymentsSummaryUseCase {
         LOG.info("Executing GetPaymentsSummaryUseCase with date range from: " + from.orElse(null) + " to: " + to.orElse(null));
 
         try {
-            PaymentSummary defaultSummary = paymentRepository.getPaymentsSummary(from, to);
-            PaymentSummary fallbackSummary = paymentRepository.getPaymentsSummary(Optional.empty(), Optional.empty());
+            PaymentSummary defaultSummary = paymentRepository.getPaymentsSummary(from, to, GatewayTypeEnum.DEFAULT);
+            PaymentSummary fallbackSummary = paymentRepository.getPaymentsSummary(from, to, GatewayTypeEnum.FALLBACK);
             return new PaymentsSummaryResult(defaultSummary, fallbackSummary);
         } catch (Exception e) {
             LOG.error("Error getting payments summary", e);
