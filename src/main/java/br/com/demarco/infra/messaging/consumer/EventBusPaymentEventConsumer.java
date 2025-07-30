@@ -12,6 +12,7 @@ import jakarta.enterprise.event.Observes;
 import jakarta.inject.Inject;
 import org.jboss.logging.Logger;
 
+import java.time.Instant;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.Executor;
 import java.util.concurrent.Executors;
@@ -37,7 +38,7 @@ public class EventBusPaymentEventConsumer {
 
             LOG.info("Received payment event with correlationId: " + event.getCorrelationId() + " and amount: " + event.getAmount());
 
-            Payment payment = new Payment(event.getCorrelationId(), event.getAmount());
+            Payment payment = new Payment(event.getCorrelationId(), event.getAmount(), Instant.now());
             CompletableFuture.supplyAsync(() -> {
                 return processingPaymentUseCase.execute(payment);
             }, executor).whenComplete((result, error) -> {
