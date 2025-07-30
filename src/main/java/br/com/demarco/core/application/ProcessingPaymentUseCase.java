@@ -1,5 +1,6 @@
 package br.com.demarco.core.application;
 
+import br.com.demarco.core.domain.enumeration.GatewayTypeEnum;
 import br.com.demarco.core.domain.Payment;
 import br.com.demarco.core.gateway.PaymentProcessor;
 import br.com.demarco.core.gateway.PaymentRepository;
@@ -22,6 +23,7 @@ public class ProcessingPaymentUseCase {
 
         boolean primaryResult = paymentProcessor.processPayment(payment, false);
         if (primaryResult) {
+            payment.setGatewayType(GatewayTypeEnum.DEFAULT);
             paymentRepository.save(payment);
             LOG.info("Payment processed successfully using primary processor for correlationId: " + payment.getCorrelationId());
             return true;
@@ -30,6 +32,7 @@ public class ProcessingPaymentUseCase {
         LOG.info("Primary payment processing failed for correlationId: " + payment.getCorrelationId() + ". Attempting fallback...");
         boolean fallbackResult = paymentProcessor.processPayment(payment, true);
         if (fallbackResult) {
+            payment.setGatewayType(GatewayTypeEnum.FALLBACK);
             paymentRepository.save(payment);
             LOG.info("Payment processed successfully using fallback processor for correlationId: " + payment.getCorrelationId());
             return true;

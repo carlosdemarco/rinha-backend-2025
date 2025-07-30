@@ -36,6 +36,7 @@ public class PaymentRepositoryImpl implements PaymentRepository {
             LOG.info("Updating existing payment with correlationId: " + payment.getCorrelationId());
             PaymentEntity existing = existingEntity.get();
             existing.setAmount(entity.getAmount());
+            existing.setGatewayType(entity.getGatewayType());
             repository.persist(existing);
             return PaymentPersistenceMapper.toDomain(existing);
         } else {
@@ -62,10 +63,10 @@ public class PaymentRepositoryImpl implements PaymentRepository {
     @Override
     public PaymentSummary getPaymentsSummary(Optional<Instant> from, Optional<Instant> to) {
         LOG.info("Getting payments summary with date range from: " + from.orElse(null) + " to: " + to.orElse(null));
-        
+
         Long totalRequests = repository.countPaymentsByDateRange(from, to);
         BigDecimal totalAmount = repository.sumAmountsByDateRange(from, to);
-        
+
         return new PaymentSummary(totalRequests.intValue(), totalAmount);
     }
 }
