@@ -1,6 +1,8 @@
 package br.com.demarco.infra.persistence.entity;
 
+import br.com.demarco.core.domain.enumeration.GatewayTypeEnum;
 import jakarta.persistence.*;
+
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.UUID;
@@ -21,6 +23,10 @@ public class PaymentEntity {
 
     @Column(name = "requested_at", nullable = false)
     private Instant requestedAt;
+
+    @Column(name = "gateway_type", length = 20)
+    @Enumerated(EnumType.STRING)
+    private GatewayTypeEnum gatewayTypeEnum;
 
     @Column(name = "created_at", nullable = false)
     private Instant createdAt;
@@ -68,6 +74,14 @@ public class PaymentEntity {
 
     public void setRequestedAt(Instant requestedAt) {
         this.requestedAt = requestedAt;
+    }
+
+    public GatewayTypeEnum getGatewayType() {
+        return gatewayTypeEnum;
+    }
+
+    public void setGatewayType(GatewayTypeEnum gatewayTypeEnum) {
+        this.gatewayTypeEnum = gatewayTypeEnum;
     }
 
     public Instant getCreatedAt() {

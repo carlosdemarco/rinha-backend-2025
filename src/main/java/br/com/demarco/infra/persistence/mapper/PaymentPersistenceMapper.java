@@ -14,6 +14,7 @@ public class PaymentPersistenceMapper {
         entity.setCorrelationId(payment.getCorrelationId());
         entity.setAmount(payment.getAmount());
         entity.setRequestedAt(payment.getRequestedAt());
+        entity.setGatewayType(payment.getGatewayType());
 
         return entity;
     }
@@ -26,7 +27,8 @@ public class PaymentPersistenceMapper {
         return new Payment(
                 entity.getCorrelationId(),
                 entity.getAmount(),
-                entity.getRequestedAt()
+                entity.getRequestedAt(),
+                entity.getGatewayType()
         );
     }
 }
