@@ -1,6 +1,6 @@
 @host = localhost
-@port = 8080
-@guid = 123e4567-e89b-12d3-a456-426614174099
+@port = 9999
+@guid = 123e4567-e89b-12d3-a456-426614174088
 
 ### create a new payment
 POST http://{{host}}:{{port}}/payments

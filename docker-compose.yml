@@ -10,7 +10,35 @@ services:
       - "5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    networks:
+      - payment-processor
+
+  app:
+    image: ms-payments:latest
+    container_name: ms-payments
+    environment:
+      POSTGRES_URL: jdbc:postgresql://db:5432/payments_db
+      POSTGRES_USERNAME: postgres
+      POSTGRES_PASSWORD: postgres
+      PAYMENT_PROCESSOR_DEFAULT: http://payment-processor-default:8080
+      PAYMENT_PROCESSOR_FALLBACK: http://payment-processor-fallback:8080
+      LOG_SQL: "true"
+    ports:
+      - "9999:8080"
+    networks:
+      - payment-processor
 
 volumes:
   postgres_data:
     driver: local
+
+networks:
+  payment-processor:
+    name: payment-processor
+    driver: bridge
+    external: true
