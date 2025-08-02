@@ -16,3 +16,6 @@ GET http://{{host}}:{{port}}/payments-summary
 
 ### get summary of payments within a specific time range
 GET http://{{host}}:{{port}}/payments-summary?from=2025-07-04T00:16:15.912Z&to=2025-07-04T00:17:15.690Z
+
+### get service health
+GET http://{{host}}:{{port}}/q/health
