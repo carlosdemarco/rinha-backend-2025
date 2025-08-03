@@ -1,9 +1,11 @@
 package br.com.demarco.infra.rest.response;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import io.quarkus.runtime.annotations.RegisterForReflection;
 
 import java.math.BigDecimal;
 
+@RegisterForReflection
 public class PaymentsSummaryResponse {
 
     @JsonProperty("default")

@@ -1,6 +1,6 @@
 @host = localhost
-@port = 8080
-@guid = 123e4567-e89b-12d3-a456-426614174099
+@port = 9999
+@guid = cdb01915-1420-4669-8957-a0cdeacb25d1
 
 ### create a new payment
 POST http://{{host}}:{{port}}/payments
@@ -16,3 +16,6 @@ GET http://{{host}}:{{port}}/payments-summary
 
 ### get summary of payments within a specific time range
 GET http://{{host}}:{{port}}/payments-summary?from=2025-07-04T00:16:15.912Z&to=2025-07-04T00:17:15.690Z
+
+### get service health
+GET http://{{host}}:{{port}}/q/health
