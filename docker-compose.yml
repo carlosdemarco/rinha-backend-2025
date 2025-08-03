@@ -42,11 +42,11 @@ services:
       start_period: 15s
     networks:
       - payment-processor
-#    deploy:
-#      resources:
-#        limits:
-#          cpus: "0.5"
-#          memory: "125MB"
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: "125MB"
 
   app02:
     <<: *api
