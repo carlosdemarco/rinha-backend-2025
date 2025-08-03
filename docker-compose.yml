@@ -22,7 +22,7 @@ services:
           memory: "80MB"
 
   app01: &api
-    image: ms-payments:latest
+    image: ms-payments-native:latest
     container_name: ms-payments-01
     environment:
       POSTGRES_URL: jdbc:postgresql://db:5432/payments_db
