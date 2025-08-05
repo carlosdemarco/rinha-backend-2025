@@ -21,7 +21,7 @@ public class PaymentProcessorGateway implements PaymentProcessor {
 
     @Override
     public boolean processPayment(Payment payment, boolean fallback) {
-        LOG.info("Processing payment through HTTP gateway: " + payment.getCorrelationId() + ", fallback: " + fallback);
+        LOG.trace("Processing payment through HTTP gateway: " + payment.getCorrelationId() + ", fallback: " + fallback);
         return httpClient.processPayment(payment, fallback);
     }
 }

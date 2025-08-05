@@ -15,7 +15,7 @@ public class SendPaymentForProcessingUseCase {
     }
 
     public boolean execute(Payment payment) {
-        LOG.info("Processing payment with correlationId: " + payment.getCorrelationId() +
+        LOG.trace("Processing payment with correlationId: " + payment.getCorrelationId() +
                 " and amount: " + payment.getAmount());
 
         try {

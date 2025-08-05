@@ -22,7 +22,7 @@ public class EventBusPaymentEventProducer implements PaymentEventProducer {
         PaymentEvent event = PaymentEvent.fromPayment(payment, "PROCESSING");
         JsonObject jsonEvent = JsonObject.mapFrom(event);
 
-        LOG.info("Sending payment to event bus with correlationId: " + payment.getCorrelationId());
+        LOG.trace("Sending payment to event bus with correlationId: " + payment.getCorrelationId());
         eventBus.request(EventBusAddresses.PAYMENT_PROCESSING, jsonEvent);
     }
 }

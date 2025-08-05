@@ -36,7 +36,7 @@ public class EventBusPaymentEventConsumer {
             JsonObject jsonObject = (JsonObject) message.body();
             PaymentEvent event = jsonObject.mapTo(PaymentEvent.class);
 
-            LOG.info("Received payment event with correlationId: " + event.getCorrelationId() + " and amount: " + event.getAmount());
+            LOG.trace("Received payment event with correlationId: " + event.getCorrelationId() + " and amount: " + event.getAmount());
 
             Payment payment = new Payment(event.getCorrelationId(), event.getAmount(), Instant.now());
             CompletableFuture.supplyAsync(() -> {
@@ -45,7 +45,7 @@ public class EventBusPaymentEventConsumer {
                 if (error != null) {
                     LOG.error("Error processing payment: " + payment.getCorrelationId(), error);
                 } else {
-                    LOG.info("Payment processing completed with result: " + result + " for correlationId: " + payment.getCorrelationId());
+                    LOG.trace("Payment processing completed with result: " + result + " for correlationId: " + payment.getCorrelationId());
                 }
             });
         });

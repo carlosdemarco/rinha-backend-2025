@@ -34,14 +34,14 @@ public class PaymentRepositoryImpl implements PaymentRepository {
         Optional<PaymentEntity> existingEntity = repository.findByCorrelationId(payment.getCorrelationId());
 
         if (existingEntity.isPresent()) {
-            LOG.info("Updating existing payment with correlationId: " + payment.getCorrelationId());
+            LOG.trace("Updating existing payment with correlationId: " + payment.getCorrelationId());
             PaymentEntity existing = existingEntity.get();
             existing.setAmount(entity.getAmount());
             existing.setGatewayType(entity.getGatewayType());
             repository.persist(existing);
             return PaymentPersistenceMapper.toDomain(existing);
         } else {
-            LOG.info("Creating new payment with correlationId: " + payment.getCorrelationId());
+            LOG.trace("Creating new payment with correlationId: " + payment.getCorrelationId());
             repository.persist(entity);
             return PaymentPersistenceMapper.toDomain(entity);
         }
@@ -63,7 +63,7 @@ public class PaymentRepositoryImpl implements PaymentRepository {
 
     @Override
     public PaymentSummary getPaymentsSummary(Optional<Instant> from, Optional<Instant> to, GatewayTypeEnum gatewayType) {
-        LOG.info("Getting payments summary with date range from: " + from.orElse(null) + 
+        LOG.trace("Getting payments summary with date range from: " + from.orElse(null) +
                 " to: " + to.orElse(null) + " for gateway type: " + gatewayType);
 
         Long totalRequests = repository.countPaymentsByDateRange(from, to, gatewayType);

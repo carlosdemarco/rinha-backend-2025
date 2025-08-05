@@ -19,7 +19,7 @@ public class GetPaymentsSummaryUseCase {
     }
 
     public PaymentsSummaryResult execute(Optional<Instant> from, Optional<Instant> to) {
-        LOG.info("Executing GetPaymentsSummaryUseCase with date range from: " + from.orElse(null) + " to: " + to.orElse(null));
+        LOG.trace("Executing GetPaymentsSummaryUseCase with date range from: " + from.orElse(null) + " to: " + to.orElse(null));
 
         try {
             PaymentSummary defaultSummary = paymentRepository.getPaymentsSummary(from, to, GatewayTypeEnum.DEFAULT);

@@ -7,4 +7,5 @@
 
     <include file="db/changelog/changes/001-create-payments-table.xml"/>
     <include file="db/changelog/changes/002-add-gateway-type-column.xml"/>
+    <include file="db/changelog/changes/003-add-requested-at-index.xml"/>
 </databaseChangeLog>

@@ -19,13 +19,13 @@ public class ProcessingPaymentUseCase {
     }
 
     public boolean execute(Payment payment) {
-        LOG.info("Executing payment processing for correlationId: " + payment.getCorrelationId());
+        LOG.trace("Executing payment processing for correlationId: " + payment.getCorrelationId());
 
         boolean primaryResult = paymentProcessor.processPayment(payment, false);
         if (primaryResult) {
             payment.setGatewayType(GatewayTypeEnum.DEFAULT);
             paymentRepository.save(payment);
-            LOG.info("Payment processed successfully using primary processor for correlationId: " + payment.getCorrelationId());
+            LOG.trace("Payment processed successfully using primary processor for correlationId: " + payment.getCorrelationId());
             return true;
         }
 
@@ -34,7 +34,7 @@ public class ProcessingPaymentUseCase {
         if (fallbackResult) {
             payment.setGatewayType(GatewayTypeEnum.FALLBACK);
             paymentRepository.save(payment);
-            LOG.info("Payment processed successfully using fallback processor for correlationId: " + payment.getCorrelationId());
+            LOG.trace("Payment processed successfully using fallback processor for correlationId: " + payment.getCorrelationId());
             return true;
         } else {
             LOG.error("Both primary and fallback payment processing failed for correlationId: " + payment.getCorrelationId());
